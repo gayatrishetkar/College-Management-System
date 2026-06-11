@@ -1,0 +1,51 @@
+@Entity
+@Id
+@GeneratedValue(strategy = GenerationType.IDENTITY)
+@Column(name = "column_id", nullable=false, length=200)
+@CreationTimestamp
+@UpdateTimestamp
+@UniqueConstraint
+@Index
+@Query
+@Transactional
+@OneToOne
+@OneToMany
+@ManyToOne
+@ManyToMany
+@JoinColumn
+@Enumerated
+
+table containing the foreign key -> owning side
+OneToOne - based on ER diagram
+One-to-Many / Many-to-One relationship - the Many side is always the owning side because it contains the foreign key column.
+
+| Relationship          | Owning Side             |
+| --------------------- | ----------------------- |
+| OneToOne              | Side with `@JoinColumn` |
+| OneToMany / ManyToOne | `@ManyToOne` side       |
+| ManyToMany            | Side with `@JoinTable`  |
+
+
+1. /admissionRecords/{recordId}/students/{studentId}  - assign admissionrecord to a student
+2. /professors/{professorId}/students/{studentId}     - assign a professor to a student
+3. /subjects/{subjectId}/professors/{professorId}     - assign a subject to a professor
+4. /subjects/{subjectId}/students/{studentId}         - assign a subject to a student
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
